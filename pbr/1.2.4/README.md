@@ -8,7 +8,7 @@
 
 [![OpenWrt](https://img.shields.io/badge/OpenWrt-Compatible-blueviolet)](https://openwrt.org)
 [![Web UI](https://img.shields.io/badge/Web_UI-Available-blue)](https://docs.mossdef.org/pbr/1.2.4/)
-[![License](https://img.shields.io/badge/License-GPL--3.0-lightgrey)](https://github.com/stangri/pbr/blob/master/LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-lightgrey)](https://github.com/mossdef-org/pbr/blob/main/LICENSE)
 
 
 - [Policy-Based Routing OpenWrt Package Documentation](#policy-based-routing-openwrt-package-documentation)
@@ -139,8 +139,9 @@ This README is relevant for the `pbr` version 1.2.4. If you're looking for the R
 
 - This is the general release of the ucode implementation. The 1.2.3 series was the development line for that rewrite; 1.2.4 is its first stable release.
 - **Upgrading from 1.2.2 or earlier means moving from the shell implementation to ucode in a single step.** Everything under [Version 1.2.3](#version-123) below applies to you — that section is the change list for the rewrite, and it is long. Read it rather than this one.
-- **If your configuration predates 1.2.2, check the `chain` setting on your policies after upgrading.** Only `prerouting`, `forward` and `output` are supported. Older configurations could contain `INPUT` or `POSTROUTING`, which the upgrade rewrites to lower case but which have never been valid chains — and on this release a policy naming a chain that does not exist stops the service from starting, so nothing is routed at all. Remove the setting, or set it to one of the three, and `pbr` will start normally. A later release will reject just that one policy instead of the whole ruleset.
+- **If your configuration predates 1.2.2, check the `chain` setting on your policies after upgrading.** Only `prerouting`, `forward` and `output` are supported. Older configurations could contain `INPUT` or `POSTROUTING`, which the upgrade rewrites to lower case but which have never been valid chains; 1.2.2 quietly routed such a policy in `prerouting`. From `1.2.4-r2` on, a policy naming a chain that does not exist is rejected with an error that names it, and the rest of your policies keep working (on `1.2.4-r0` it stopped the service from starting, so nothing was routed at all). Remove the setting, or set it to one of the three.
 - If you have been running 1.2.3 from `repo.mossdef.org`, `1.2.4-r0` is the code you have already been testing.
+- `1.2.4-r2` is in the OpenWrt package feed of the main branch (snapshots) since 2026-12-02. OpenWrt 25.12 still ships the shell implementation, `1.2.2-r20`.
 - **Releases are numbered by parity.** Even (`1.2.4-r0`, `-r2`, …) are stable releases; odd (`-r1`, `-r3`, …) are test builds, published for people who have been asked to try a fix. The OpenWrt package feed carries stable releases; `repo.mossdef.org` always carries the newest release of either kind.
 - **Upgrade `luci-app-pbr` together with `pbr`.** The two share a message-catalog version and the WebUI reports a mismatch if they drift apart.
 
@@ -640,7 +641,7 @@ IPv6 sets (only created when [`ipv6_enabled`](#ipv6_enabled) is set to `1`):
 
 #### Shell Scripts
 
-Shell script user files (`.sh` extension or no extension) are sourced inside a wrapper that provides a `nft()` shell function. Instead of executing `nft` commands directly, the wrapper captures all `nft` calls and adds them to the service's nft file. Shell scripts must not use `"$nft" list` or `"$nft" -f` commands — files containing these patterns will be rejected as incompatible.
+Shell script user files (`.sh` extension or no extension) are sourced inside a wrapper that provides the `nft()`, `nft4()` and `nft6()` shell functions, as 1.2.2 did. Instead of executing `nft` commands directly, the wrapper captures these calls and adds them to the service's nft file; `nft6` calls are only added when [`ipv6_enabled`](#ipv6_enabled) is set to `1`. The `1.2.4-r0` and `1.2.4-r2` packages on `repo.mossdef.org` provide only `nft()`; the OpenWrt feed's `1.2.4-r2` and later releases provide all three. Shell scripts must not use `"$nft" list` or `"$nft" -f` commands — files containing these patterns will be rejected as incompatible.
 
 #### Ucode Scripts
 
@@ -715,6 +716,9 @@ Default builds of OpenWrt 23.05 and later are fully compatible with `pbr` and re
 To satisfy the requirements, connect to your router via ssh and run the following commands:
 
 ```sh
+# OpenWrt 25.12 and newer
+apk update; apk add resolveip ip-full
+# OpenWrt 24.10 and older
 opkg update; opkg install resolveip ip-full
 ```
 
@@ -1731,11 +1735,7 @@ If things are not working as intended, with pbr versions 1.2.1 and higher, pleas
 service pbr support
 ```
 
-This will print all the diagnostic information you need to include with your post while masking sensitive information. You can also use `-p` to automatically upload the output to paste.ee:
-
-```sh
-service pbr support -p
-```
+This will print all the diagnostic information you need to include with your post while masking sensitive information.
 
 ## First Troubleshooting Step
 
