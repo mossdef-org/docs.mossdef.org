@@ -174,7 +174,7 @@ You can control which ports the `force_dns` setting is active on, the default va
 
 #### force_dns_src_interface
 
-This option allows you to override the interface (`lan` by default) which is used in the PROCD firewall redirects/rules the service creates if `force_dns` is enabled. Only needed if you have renamed or deleted your `lan` interface. If you indicate more than one interface, separate them by spaces.
+Despite its name, this option takes **firewall zone** names, not network interfaces (`lan` by default). They are used as the source zone in the PROCD firewall redirects/rules the service creates if `force_dns` is enabled. All networks/VLANs attached to a listed zone are covered. Add any extra zones (for example `guest` or `iot`) whose DNS requests should also be intercepted, or change it if you have renamed or deleted your `lan` zone. Set it in the WebUI (Force Router DNS Zones) or add one `list force_dns_src_interface` entry per zone.
 
 #### procd_trigger_wan6
 
