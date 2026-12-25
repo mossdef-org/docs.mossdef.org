@@ -11,6 +11,10 @@ have installed — `pbr --version`, or the version shown at the top of the
 On the website, [docs.mossdef.org/pbr/](https://docs.mossdef.org/pbr/) sends
 you to the current release above.
 
+## Development version
+
+- [1.2.5](1.2.5/README.md) — [docs.mossdef.org/pbr/1.2.5/](https://docs.mossdef.org/pbr/1.2.5/)
+
 ## Companion guides
 
 - [How Tor routing works in pbr](tor/README.md) — the deep dive behind the Tor
