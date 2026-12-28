@@ -19,6 +19,8 @@ you to the current release above.
 
 - [How Tor routing works in pbr](tor/README.md) — the deep dive behind the Tor
   section of the release README.
+- [Using a proxy with pbr](proxy/README.md) — SOCKS5 and other proxies through a
+  TUN device (`hev-socks5-tunnel`, `sing-box`).
 
 ## Earlier releases
 

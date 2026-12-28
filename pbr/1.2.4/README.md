@@ -203,7 +203,7 @@ This package provides flexible, rule-based routing for OpenWrt — allowing you 
 ### Key Features
 
 - Route by IP, MAC address, port, protocol, or domain.
-- Supports multiple interfaces: WAN, OpenVPN, WireGuard, tunnels.
+- Supports multiple interfaces: WAN, OpenVPN, WireGuard and other tunnels, and proxies through a TUN device (`sing-box`, `hev-socks5-tunnel`).
 - Optional LuCI Web UI for rule management and status display.
 - Works with `dnsmasq-full` for nft set domain lookup.
 - Includes fallback and health check logic for resolver stability.
@@ -220,6 +220,7 @@ This package provides flexible, rule-based routing for OpenWrt — allowing you 
 - NetBird tunnels supported (with device name wt\*).
 - Tailscale tunnels supported (with device name tailscale\*).
 - Tor tunnels supported in nft mode only (interface name must match tor). See [Tor](#tor) for setup and caveats.
+- Proxies (SOCKS5 and others) supported through a TUN device made by `hev-socks5-tunnel` or `sing-box`. See [Using a proxy with pbr](https://docs.mossdef.org/pbr/proxy/) for setup and caveats.
 - Wireguard tunnels supported (with protocol names wireguard\*).
 - IPsec (xfrm) tunnels supported, for routing purpose treated as a point-to-point link. needs testing.  
 In general all interfaces with a point-to-point (POINTOPOINT) link are supported but for those not explicitly mentioned you need to add the interface on Advanced configuration tab in Supported Interfaces.  
