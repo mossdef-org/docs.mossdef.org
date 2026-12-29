@@ -185,9 +185,10 @@ Starting with version 1.2.5-13, what `reload` (which also runs when you save cha
 | Domains added to `blocked_domain` or a canary domains option enabled, while a list with the `allow` action is enabled | The lists are re-downloaded, as the allow-list may contain the same domains. |
 | An enabled list added, removed, enabled, disabled, or its URL or action changed | The lists are re-downloaded. |
 | `dns`, `dnsmasq_config_file_url`, `allow_non_ascii`, `dnsmasq_validity_check` or `ipv6_enabled` | The lists are re-downloaded. |
-| `dnsmasq_instance` or `smartdns_instance` | The resolver is restarted with the existing block-list, ad-blocking stops in the instances which are no longer selected (1.2.5-15 and later). |
-| `force_dns`, `force_dns_port`, `force_dns_interface`, `led`, `compressed_cache` or `compressed_cache_dir` | The setting is applied without restarting the resolver (1.2.5-15 and later, earlier versions restart it). |
-| `enabled` set to `0` | The service is stopped and the reason is logged (1.2.5-15 and later). The block-list is kept as a cache for when you enable the service again. |
+| `dns` switched to another resolver | The lists are re-downloaded, then the previous resolver is restarted too, so that it stops ad-blocking (1.2.5-17 and later). BIND is not restarted: remove the `adblock-fast` zone from `named.conf` and restart `named` yourself. |
+| `dnsmasq_instance` or `smartdns_instance` | The resolver is restarted with the existing block-list, ad-blocking stops in the instances which are no longer selected (1.2.5-17 and later). |
+| `force_dns`, `force_dns_port`, `force_dns_interface`, `led`, `compressed_cache` or `compressed_cache_dir` | The setting is applied without restarting the resolver (1.2.5-17 and later, earlier versions restart it). |
+| `enabled` set to `0` | The service is stopped and the reason is logged (1.2.5-17 and later). The block-list is kept as a cache for when you enable the service again. |
 | Download settings (time-outs, `curl` options, `parallel_downloads`, `config_update_enabled`, `config_update_url`) | Nothing right away, they are used for the next download. |
 
 If compressed cache is enabled, it's updated whenever the block-list changes.
